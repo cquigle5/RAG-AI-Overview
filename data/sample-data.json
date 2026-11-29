@@ -48,7 +48,8 @@
           "title": "Urban Green Spaces Linked to Lower Stress Levels, Study Finds",
           "url": "https://example-news.test/urban-green-spaces-stress",
           "display_url": "example-news.test › health",
-          "source_name": "Example News"
+          "source_name": "Example News",
+          "snippet": "Residents reported lower stress near parks, with effects strongest among frequent visitors."
         },
         {
           "id": "s2",
@@ -56,7 +57,8 @@
           "title": "How Cities Are Expanding Parks and Tree Cover",
           "url": "https://example-citylab.test/parks-tree-cover",
           "display_url": "example-citylab.test › urban-planning",
-          "source_name": "Example CityLab"
+          "source_name": "Example CityLab",
+          "snippet": "Cities are planting millions of trees and converting unused lots into parks over the next decade."
         },
         {
           "id": "s3",
@@ -64,7 +66,8 @@
           "title": "The Economic Case for Investing in Parks",
           "url": "https://example-econ.test/parks-economic-value",
           "display_url": "example-econ.test › research",
-          "source_name": "Example Econ Review"
+          "source_name": "Example Econ Review",
+          "snippet": "Homes near well-maintained parks sell for 8-12% more than comparable homes farther away."
         }
       ]
     },
@@ -106,7 +109,8 @@
           "title": "The Physics Behind Active Noise Cancellation",
           "url": "https://example-techexplain.test/anc-physics",
           "display_url": "example-techexplain.test › audio",
-          "source_name": "Example Tech Explained"
+          "source_name": "Example Tech Explained",
+          "snippet": "Microphones sample ambient noise and an inverted waveform cancels it out before it reaches your ear."
         },
         {
           "id": "s5",
@@ -114,7 +118,8 @@
           "title": "Passive vs. Active Noise Cancellation: What's the Difference?",
           "url": "https://example-audioguide.test/passive-vs-active-anc",
           "display_url": "example-audioguide.test › guides",
-          "source_name": "Example Audio Guide"
+          "source_name": "Example Audio Guide",
+          "snippet": "Passive isolation blocks sound physically; active cancellation targets it electronically, and most headphones combine both."
         }
       ]
     }

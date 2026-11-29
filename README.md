@@ -42,6 +42,7 @@ Opening `index.html` directly via `file://` will *not* work, because the browser
 | `pid` | any string | Participant ID, attached to every logged event. Defaults to `"anonymous"`. |
 | `q` | any string (URL-encoded) | Optional. Pre-fills the search box and runs that query automatically on load. Participants can still type and submit a new query afterward — the search box is a live input, not display-only. |
 | `debug` | `1` | Shows an on-screen panel listing every logged event in real time, plus an "Export JSON" button that downloads the full event log. |
+| `dev` | `1` | Shows a small floating condition switcher (buttons `1`/`2`/`3`) pinned to the top-left corner, for quickly flipping between conditions while doing UI work. It's dev-only scaffolding — never shown to participants unless `dev=1` is in the URL, and it's not part of the logged interaction data. |
 
 Example: `index.html?condition=3&pid=P042&q=benefits%20of%20urban%20green%20spaces&debug=1`
 
@@ -104,7 +105,8 @@ reads these exact field names.
           "title": "...",
           "url": "https://...",
           "display_url": "example.test › path",
-          "source_name": "Example News"
+          "source_name": "Example News",
+          "snippet": "..."        // optional one-line teaser shown on the source card; falls back to source_name if omitted
         }
       ]
     }
@@ -136,6 +138,23 @@ Notes for whoever builds the RAG data:
 - Condition 2 intentionally ignores `citations` and `sources` even if present — it only reads `summary.text`
   and `summary.ai_label`. You can keep one combined data file for all three conditions; nothing needs to
   be duplicated or condition-specific beyond what's listed above.
+
+## AI overview design (conditions 2 & 3)
+
+The AI summary block matches the Figma file (`AI-Overview`, node `1:2`): no card border around the summary
+text itself, a bold inline label (`summary.ai_label`) leading into the paragraph, a full-width pill-shaped
+"See More" / "See Less" button with a chevron that flips on toggle, and — for condition 3 — a bordered
+sources panel to the side where each entry has a gray "Picture" placeholder box, matching the mockup
+exactly (no real thumbnails are fetched). Traditional search results render in the same unordered,
+unnumbered list used by condition 1, directly below the AI overview in both conditions 2 and 3.
+
+The summary starts collapsed (3 lines, CSS line-clamp) and expands to full text on click; expand/collapse
+is logged as `ai_overview_expand` / `ai_overview_collapse` since that interaction is itself part of what's
+being tested. One simplification from the Figma mockup: its "Key Features" bullet list was Google's own
+static description of the AI Overviews feature (mockup placeholder content), not a structured field our
+data model has — since `summary.text` is a single generated string, there's no bullet list to render. If
+the RAG output naturally splits into discrete points, add a `summary.bullets: string[]` field and update
+`buildAiOverviewBlock` in `js/app.js` to render them.
 
 ## Article view
 
@@ -179,6 +198,8 @@ Event types logged:
 | `query_matched` | Submitted text matches a query in the data file | `query_id`, `query_text` |
 | `query_no_match` | Submitted text matches nothing | `query_text` |
 | `result_click` | Condition 1 — a result is clicked | `item_id`, `article_id` |
+| `ai_overview_expand` | Conditions 2/3 — the "See More" button expands the summary | `query_id` |
+| `ai_overview_collapse` | Conditions 2/3 — the "See Less" button collapses the summary | `query_id` |
 | `citation_click` | Condition 3 — an inline citation marker is clicked | `marker`, `source_id`, `article_id` |
 | `source_click` | Condition 3 — a source list entry is clicked | `source_id`, `article_id` |
 | `article_view_start` | An article view opens | `article_id`, `origin_type` (`result`/`citation`/`source`), `origin_id` |

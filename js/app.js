@@ -7,7 +7,10 @@
   if ([1, 2, 3].indexOf(condition) === -1) condition = 1;
   var pid = params.get("pid") || "anonymous";
   var debugMode = params.get("debug") === "1";
+  var devMode = params.get("dev") === "1";
   var presetQuery = params.get("q") || "";
+
+  var CHEVRON_SVG = '<svg class="chevron" viewBox="0 0 53 53" aria-hidden="true" focusable="false"><path d="M27.825 26.5L17.6667 16.3417L20.7583 13.25L34.0083 26.5L20.7583 39.75L17.6667 36.6583L27.825 26.5Z" fill="currentColor"/></svg>';
 
   // ---------- State ----------
   var dataset = null;
@@ -75,6 +78,28 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     });
+  }
+
+  function setupDevPanel() {
+    if (!devMode) return;
+    var panel = document.createElement("div");
+    panel.className = "dev-panel";
+    var label = document.createElement("span");
+    label.textContent = "Condition:";
+    panel.appendChild(label);
+    [1, 2, 3].forEach(function (n) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = String(n);
+      if (n === condition) btn.className = "active";
+      btn.addEventListener("click", function () {
+        var p = new URLSearchParams(window.location.search);
+        p.set("condition", String(n));
+        window.location.search = p.toString();
+      });
+      panel.appendChild(btn);
+    });
+    document.body.appendChild(panel);
   }
 
   // ---------- Scroll depth tracking ----------
@@ -166,8 +191,8 @@
     }
   }
 
-  function renderCondition1(qr) {
-    var list = document.createElement("ol");
+  function buildResultsList(qr) {
+    var list = document.createElement("ul");
     list.className = "results-list";
     list.setAttribute("aria-label", "Search results");
 
@@ -194,43 +219,56 @@
       list.appendChild(item);
     });
 
-    resultsContainer.appendChild(list);
+    return list;
   }
 
-  function renderCondition2(qr) {
-    var card = document.createElement("div");
-    card.className = "ai-summary-card";
-    card.innerHTML =
-      '<span class="ai-badge">' + esc(qr.summary.ai_label || "AI-generated") + '</span>' +
-      '<p class="ai-summary-text">' + esc(qr.summary.text) + '</p>';
-    resultsContainer.appendChild(card);
-  }
-
-  function renderCondition3(qr) {
-    var layout = document.createElement("div");
-    layout.className = "results-layout has-sources";
-
-    var card = document.createElement("div");
-    card.className = "ai-summary-card";
-    var badge = document.createElement("span");
-    badge.className = "ai-badge";
-    badge.textContent = qr.summary.ai_label || "AI-generated";
-    card.appendChild(badge);
+  function buildAiOverviewBlock(qr, withCitations) {
+    var wrap = document.createElement("div");
+    wrap.className = "ai-overview";
 
     var textEl = document.createElement("p");
-    textEl.className = "ai-summary-text";
-    textEl.innerHTML = buildSummaryWithCitations(qr);
-    card.appendChild(textEl);
+    textEl.className = "ai-overview-text is-collapsed";
+    textEl.id = "ai-overview-text";
+    var labelHtml = '<span class="ai-overview-label">' + esc(qr.summary.ai_label || "AI-generated overview") + '.</span> ';
+    var bodyHtml = withCitations ? buildSummaryWithCitations(qr) : esc(qr.summary.text);
+    textEl.innerHTML = labelHtml + bodyHtml;
+    wrap.appendChild(textEl);
 
-    layout.appendChild(card);
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ai-expand-btn";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "ai-overview-text");
+    btn.innerHTML = '<span class="ai-expand-label">See More</span>' + CHEVRON_SVG;
+    btn.addEventListener("click", function () {
+      var isCollapsedNow = textEl.classList.toggle("is-collapsed");
+      var expanded = !isCollapsedNow;
+      btn.setAttribute("aria-expanded", String(expanded));
+      btn.querySelector(".ai-expand-label").textContent = expanded ? "See Less" : "See More";
+      log(expanded ? "ai_overview_expand" : "ai_overview_collapse", { query_id: qr.id });
+    });
+    wrap.appendChild(btn);
 
+    if (withCitations) {
+      textEl.querySelectorAll(".citation-marker").forEach(function (markerEl) {
+        markerEl.addEventListener("click", function (e) {
+          e.preventDefault();
+          var sourceId = markerEl.dataset.sourceId;
+          var source = getSourceById(qr, sourceId);
+          var articleId = source ? (source.article_id || source.id) : sourceId;
+          log("citation_click", { marker: markerEl.dataset.marker, source_id: sourceId, article_id: articleId });
+          openArticle(articleId, { origin_type: "citation", origin_id: sourceId });
+        });
+      });
+    }
+
+    return wrap;
+  }
+
+  function buildSourcesPanel(qr) {
     var sourcesPanel = document.createElement("nav");
     sourcesPanel.className = "sources-panel";
     sourcesPanel.setAttribute("aria-label", "Sources");
-
-    var heading = document.createElement("h2");
-    heading.textContent = "Sources";
-    sourcesPanel.appendChild(heading);
 
     (qr.sources || []).forEach(function (source) {
       var a = document.createElement("a");
@@ -238,12 +276,15 @@
       a.className = "source-card";
       a.dataset.sourceId = source.id;
       a.innerHTML =
-        '<div class="result-source-row">' +
-          '<span class="result-favicon" aria-hidden="true"></span>' +
-          '<span class="result-url">' + esc(source.display_url || source.url) + '</span>' +
+        '<div class="source-card-text">' +
+          '<div class="result-source-row">' +
+            '<span class="result-favicon" aria-hidden="true"></span>' +
+            '<span class="result-url">' + esc(source.display_url || source.url) + '</span>' +
+          '</div>' +
+          '<span class="source-title">' + esc(source.title) + '</span>' +
+          '<p class="source-snippet">' + esc(source.snippet || source.source_name) + '</p>' +
         '</div>' +
-        '<span class="source-title">' + esc(source.title) + '</span>' +
-        '<p class="source-snippet">' + esc(source.source_name) + '</p>';
+        '<span class="source-picture" aria-hidden="true">Picture</span>';
       a.addEventListener("click", function (e) {
         e.preventDefault();
         log("source_click", { source_id: source.id, article_id: source.article_id || source.id });
@@ -252,20 +293,25 @@
       sourcesPanel.appendChild(a);
     });
 
-    layout.appendChild(sourcesPanel);
-    resultsContainer.appendChild(layout);
+    return sourcesPanel;
+  }
 
-    // Wire up inline citation markers (rendered via innerHTML above)
-    textEl.querySelectorAll(".citation-marker").forEach(function (markerEl) {
-      markerEl.addEventListener("click", function (e) {
-        e.preventDefault();
-        var sourceId = markerEl.dataset.sourceId;
-        var source = getSourceById(qr, sourceId);
-        var articleId = source ? (source.article_id || source.id) : sourceId;
-        log("citation_click", { marker: markerEl.dataset.marker, source_id: sourceId, article_id: articleId });
-        openArticle(articleId, { origin_type: "citation", origin_id: sourceId });
-      });
-    });
+  function renderCondition1(qr) {
+    resultsContainer.appendChild(buildResultsList(qr));
+  }
+
+  function renderCondition2(qr) {
+    resultsContainer.appendChild(buildAiOverviewBlock(qr, false));
+    resultsContainer.appendChild(buildResultsList(qr));
+  }
+
+  function renderCondition3(qr) {
+    var layout = document.createElement("div");
+    layout.className = "ai-overview-layout has-sources";
+    layout.appendChild(buildAiOverviewBlock(qr, true));
+    layout.appendChild(buildSourcesPanel(qr));
+    resultsContainer.appendChild(layout);
+    resultsContainer.appendChild(buildResultsList(qr));
   }
 
   function buildSummaryWithCitations(qr) {
@@ -364,6 +410,7 @@
   // ---------- Init ----------
   function init() {
     setupDebugPanel();
+    setupDevPanel();
     log("page_load", { url: window.location.href });
     log("condition_shown", { condition: condition });
 

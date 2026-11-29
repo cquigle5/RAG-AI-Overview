@@ -1,0 +1,164 @@
+{
+  "queries": [
+    {
+      "id": "q1",
+      "query": "benefits of urban green spaces",
+      "results": [
+        {
+          "id": "r1",
+          "article_id": "a1",
+          "title": "Urban Green Spaces Linked to Lower Stress Levels, Study Finds",
+          "url": "https://example-news.test/urban-green-spaces-stress",
+          "display_url": "example-news.test › health › urban-green-spaces-stress",
+          "source_name": "Example News",
+          "snippet": "Residents living within walking distance of a park reported significantly lower stress and anxiety scores than those without nearby green space, researchers found."
+        },
+        {
+          "id": "r2",
+          "article_id": "a2",
+          "title": "How Cities Are Expanding Parks and Tree Cover",
+          "url": "https://example-citylab.test/parks-tree-cover",
+          "display_url": "example-citylab.test › urban-planning",
+          "source_name": "Example CityLab",
+          "snippet": "Several major cities have committed to planting millions of trees and converting unused lots into public parks over the next decade."
+        },
+        {
+          "id": "r3",
+          "article_id": "a3",
+          "title": "The Economic Case for Investing in Parks",
+          "url": "https://example-econ.test/parks-economic-value",
+          "display_url": "example-econ.test › research › parks-economic-value",
+          "source_name": "Example Econ Review",
+          "snippet": "Property values near well-maintained parks rise faster than city averages, offsetting much of the public investment required to build them."
+        }
+      ],
+      "summary": {
+        "text": "Urban green spaces are associated with lower resident stress, improved air quality, and higher nearby property values. Cities expanding tree cover and park access have also reported modest gains in community cohesion and physical activity.",
+        "ai_label": "AI-generated overview"
+      },
+      "citations": [
+        { "marker": "1", "source_id": "s1", "position": 61 },
+        { "marker": "2", "source_id": "s2", "position": 118 },
+        { "marker": "3", "source_id": "s3", "position": 239 }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "article_id": "a1",
+          "title": "Urban Green Spaces Linked to Lower Stress Levels, Study Finds",
+          "url": "https://example-news.test/urban-green-spaces-stress",
+          "display_url": "example-news.test › health",
+          "source_name": "Example News"
+        },
+        {
+          "id": "s2",
+          "article_id": "a2",
+          "title": "How Cities Are Expanding Parks and Tree Cover",
+          "url": "https://example-citylab.test/parks-tree-cover",
+          "display_url": "example-citylab.test › urban-planning",
+          "source_name": "Example CityLab"
+        },
+        {
+          "id": "s3",
+          "article_id": "a3",
+          "title": "The Economic Case for Investing in Parks",
+          "url": "https://example-econ.test/parks-economic-value",
+          "display_url": "example-econ.test › research",
+          "source_name": "Example Econ Review"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "query": "how do noise cancelling headphones work",
+      "results": [
+        {
+          "id": "r4",
+          "article_id": "a4",
+          "title": "The Physics Behind Active Noise Cancellation",
+          "url": "https://example-techexplain.test/anc-physics",
+          "display_url": "example-techexplain.test › audio › anc-physics",
+          "source_name": "Example Tech Explained",
+          "snippet": "Active noise cancelling headphones use microphones to sample ambient sound and generate an inverted waveform that cancels it out before it reaches your ear."
+        },
+        {
+          "id": "r5",
+          "article_id": "a5",
+          "title": "Passive vs. Active Noise Cancellation: What's the Difference?",
+          "url": "https://example-audioguide.test/passive-vs-active-anc",
+          "display_url": "example-audioguide.test › guides",
+          "source_name": "Example Audio Guide",
+          "snippet": "Passive isolation relies on physical materials to block sound, while active cancellation uses electronics to neutralize it, and most headphones combine both."
+        }
+      ],
+      "summary": {
+        "text": "Active noise cancelling headphones use built-in microphones to capture ambient noise and play an inverted sound wave that cancels it out, while passive isolation uses ear cup materials to physically block outside sound. Most consumer headphones combine both methods for the strongest effect.",
+        "ai_label": "AI-generated overview"
+      },
+      "citations": [
+        { "marker": "1", "source_id": "s4", "position": 137 },
+        { "marker": "2", "source_id": "s5", "position": 291 }
+      ],
+      "sources": [
+        {
+          "id": "s4",
+          "article_id": "a4",
+          "title": "The Physics Behind Active Noise Cancellation",
+          "url": "https://example-techexplain.test/anc-physics",
+          "display_url": "example-techexplain.test › audio",
+          "source_name": "Example Tech Explained"
+        },
+        {
+          "id": "s5",
+          "article_id": "a5",
+          "title": "Passive vs. Active Noise Cancellation: What's the Difference?",
+          "url": "https://example-audioguide.test/passive-vs-active-anc",
+          "display_url": "example-audioguide.test › guides",
+          "source_name": "Example Audio Guide"
+        }
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "id": "a1",
+      "title": "Urban Green Spaces Linked to Lower Stress Levels, Study Finds",
+      "source_name": "Example News",
+      "author": "Jordan Patel",
+      "date": "2026-03-14",
+      "body": "A new study tracking 2,400 residents across six mid-sized cities found that people living within a ten-minute walk of a park reported stress scores roughly 18% lower than those without similar access.\n\nResearchers controlled for income, housing density, and commute time, and the association held across all of those groups. The effect was strongest among respondents who reported visiting a green space at least twice a week.\n\nThe study's authors say the findings add to a growing body of evidence that routine access to nature, rather than occasional visits, is what drives measurable wellbeing benefits, and they recommend that city planners prioritize smaller, frequent green spaces over a handful of large ones."
+    },
+    {
+      "id": "a2",
+      "title": "How Cities Are Expanding Parks and Tree Cover",
+      "source_name": "Example CityLab",
+      "author": "Morgan Reyes",
+      "date": "2026-02-02",
+      "body": "Several major cities have announced plans to plant millions of trees and convert vacant lots into public parks over the next ten years, part of a broader push to increase tree canopy coverage in historically under-served neighborhoods.\n\nPlanners say the projects target areas identified through heat-mapping studies as having the least shade and the highest summer temperatures. Early pilot projects have already reduced measured surface temperatures by several degrees in some blocks.\n\nFunding for the initiatives comes from a mix of municipal budgets, state climate grants, and public-private partnerships, though several city councils have flagged long-term maintenance costs as an open question."
+    },
+    {
+      "id": "a3",
+      "title": "The Economic Case for Investing in Parks",
+      "source_name": "Example Econ Review",
+      "author": "Alex Novak",
+      "date": "2026-01-20",
+      "body": "A review of property sales data in twelve cities found that homes within a quarter mile of a well-maintained park sold for an average of 8-12% more than comparable homes farther away, and the premium has grown over the past decade.\n\nThe analysis also found that the increased tax revenue from these higher property values, over a 20-year period, exceeded the public cost of building and maintaining the parks in nine of the twelve cities studied.\n\nThe authors caution that the effect depends heavily on park quality and upkeep; poorly maintained or unsafe parks showed no measurable property value benefit and in a few cases were associated with lower nearby home values."
+    },
+    {
+      "id": "a4",
+      "title": "The Physics Behind Active Noise Cancellation",
+      "source_name": "Example Tech Explained",
+      "author": "Sam Okafor",
+      "date": "2026-04-05",
+      "body": "Active noise cancelling (ANC) headphones work by placing small microphones inside and outside the ear cup to continuously sample ambient sound. A processor analyzes that signal and generates an inverted waveform, roughly 180 degrees out of phase, which is played through the headphone's speaker alongside the audio.\n\nWhen the original noise and the inverted wave meet, they interfere destructively and largely cancel each other out before reaching the eardrum. The technique works best on low, steady frequencies like engine hum or HVAC noise, and is less effective against sudden or high-pitched sounds like voices.\n\nNewer designs use multiple microphones and adaptive filtering to adjust the cancellation signal many times per second, improving performance across a wider range of environments."
+    },
+    {
+      "id": "a5",
+      "title": "Passive vs. Active Noise Cancellation: What's the Difference?",
+      "source_name": "Example Audio Guide",
+      "author": "Taylor Brooks",
+      "date": "2026-03-28",
+      "body": "Passive noise isolation blocks sound the old-fashioned way: dense ear cup padding and a tight seal physically prevent outside sound waves from reaching your ear, similar to earplugs. It requires no electronics and works equally well on all frequencies, but it is most effective against higher-pitched sounds.\n\nActive noise cancellation adds microphones and a processor that generate an opposing sound wave to cancel ambient noise electronically, and it excels at low, constant frequencies that passive isolation struggles with.\n\nMost modern headphones combine both approaches: a snug physical seal handles higher frequencies while the electronics target the low rumble that padding alone can't block, which is why combining them produces a stronger effect than either method on its own."
+    }
+  ]
+}

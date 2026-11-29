@@ -15,6 +15,12 @@ The engine is branded as the fictional "Nova Search" in the page title only — 
 no logo or wordmark, just the search bar, category tabs, and avatar placeholder, so there's no product
 mark of any kind (real or fictional) for participants to react to.
 
+## Live demo
+
+https://cquigle5.github.io/RAG-AI-Overview/ (hosted via GitHub Pages; the repo is public since it
+contains no real participant data, only placeholder content — swap in real data in a private deployment
+before running an actual study).
+
 ## Running it
 
 No build step or server-side code is required. Any static file server works, for example:

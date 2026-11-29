@@ -47,7 +47,7 @@
 
     if (window.parent && window.parent !== window) {
       try {
-        window.parent.postMessage({ source: "nova-search-experiment", event: event }, "*");
+        window.parent.postMessage({ source: "search-experiment", event: event }, "*");
       } catch (e) {
         /* ignore postMessage errors (e.g. cross-origin restrictions) */
       }
@@ -72,7 +72,7 @@
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url;
-      a.download = "nova-search-event-log-" + pid + ".json";
+      a.download = "search-experiment-event-log-" + pid + ".json";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

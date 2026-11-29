@@ -1,4 +1,4 @@
-# Search Interface Study — Nova Search
+# Search Interface Study
 
 A static, no-build-step front end for a research experiment comparing three search
 interface conditions:
@@ -11,9 +11,9 @@ All three conditions are rendered from one shared codebase (`index.html` / `css/
 so that layout, typography, spacing, and branding are identical across conditions — the only thing that
 changes is the manipulation itself (results list vs. summary vs. summary + citations/sources).
 
-The engine is branded as the fictional "Nova Search" in the page title only — the header itself carries
-no logo or wordmark, just the search bar, category tabs, and avatar placeholder, so there's no product
-mark of any kind (real or fictional) for participants to react to.
+The host page carries no product name, logo, or wordmark anywhere — the browser tab title is just
+"Search", and the header itself is just the search bar and category tabs, so there's no brand mark of
+any kind (real or fictional) for participants to react to.
 
 ## Live demo
 
@@ -169,7 +169,7 @@ users.
 Every event is:
 
 1. Pushed to `window.__eventLog` (an in-page array you can inspect live, e.g. in the browser console).
-2. Sent via `window.parent.postMessage({ source: "nova-search-experiment", event }, "*")` if the page is
+2. Sent via `window.parent.postMessage({ source: "search-experiment", event }, "*")` if the page is
    embedded in an iframe (e.g. inside Qualtrics) — so the parent page can collect events without any
    shared backend.
 3. Rendered live in the on-screen debug panel when `?debug=1` is set.
@@ -234,7 +234,7 @@ button, or by reading `window.__eventLog` directly) before navigating away if yo
    Qualtrics.SurveyEngine.addOnload(function () {
      var that = this;
      window.addEventListener("message", function (e) {
-       if (!e.data || e.data.source !== "nova-search-experiment") return;
+       if (!e.data || e.data.source !== "search-experiment") return;
        // Accumulate events and write them to an embedded data field on submit,
        // or append to a Qualtrics embedded data field directly here.
        var log = JSON.parse(Qualtrics.SurveyEngine.getEmbeddedData("interaction_log") || "[]");

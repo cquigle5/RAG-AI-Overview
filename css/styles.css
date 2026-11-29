@@ -145,10 +145,16 @@ main {
   display: grid;
   grid-template-columns: 1fr;
   gap: 32px;
-  margin-bottom: 36px;
 }
 .ai-overview-layout.has-sources {
   grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+  align-items: start;
+}
+.ai-overview-column {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  min-width: 0;
 }
 
 /* Condition 1: traditional results */
@@ -198,8 +204,11 @@ main {
 .ai-overview {
   max-width: 700px;
 }
-.ai-overview-label {
+.ai-overview-title {
+  font-size: 1.25rem;
   font-weight: 700;
+  color: var(--color-link);
+  margin: 0 0 12px;
 }
 .ai-overview-text {
   font-size: 1rem;

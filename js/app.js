@@ -226,12 +226,16 @@
     var wrap = document.createElement("div");
     wrap.className = "ai-overview";
 
+    var title = document.createElement("h2");
+    title.className = "ai-overview-title";
+    title.textContent = "AI Overview";
+    title.setAttribute("aria-label", "AI Overview (" + (qr.summary.ai_label || "AI-generated") + ")");
+    wrap.appendChild(title);
+
     var textEl = document.createElement("p");
     textEl.className = "ai-overview-text is-collapsed";
     textEl.id = "ai-overview-text";
-    var labelHtml = '<span class="ai-overview-label">' + esc(qr.summary.ai_label || "AI-generated overview") + '.</span> ';
-    var bodyHtml = withCitations ? buildSummaryWithCitations(qr) : esc(qr.summary.text);
-    textEl.innerHTML = labelHtml + bodyHtml;
+    textEl.innerHTML = withCitations ? buildSummaryWithCitations(qr) : esc(qr.summary.text);
     wrap.appendChild(textEl);
 
     var btn = document.createElement("button");
@@ -308,10 +312,15 @@
   function renderCondition3(qr) {
     var layout = document.createElement("div");
     layout.className = "ai-overview-layout has-sources";
-    layout.appendChild(buildAiOverviewBlock(qr, true));
+
+    var leftCol = document.createElement("div");
+    leftCol.className = "ai-overview-column";
+    leftCol.appendChild(buildAiOverviewBlock(qr, true));
+    leftCol.appendChild(buildResultsList(qr));
+    layout.appendChild(leftCol);
+
     layout.appendChild(buildSourcesPanel(qr));
     resultsContainer.appendChild(layout);
-    resultsContainer.appendChild(buildResultsList(qr));
   }
 
   function buildSummaryWithCitations(qr) {

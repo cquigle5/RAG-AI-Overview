@@ -30,6 +30,33 @@
           "display_url": "example-econ.test › research › parks-economic-value",
           "source_name": "Example Econ Review",
           "snippet": "Property values near well-maintained parks rise faster than city averages, offsetting much of the public investment required to build them."
+        },
+        {
+          "id": "r6",
+          "article_id": "a6",
+          "title": "Green Roofs Cut Summer Cooling Costs in Dense Neighborhoods",
+          "url": "https://example-daily.test/green-roofs-cooling-costs",
+          "display_url": "example-daily.test › environment › green-roofs",
+          "source_name": "Example Daily",
+          "snippet": "Buildings with vegetated roofs stayed several degrees cooler in peak summer heat, cutting air conditioning use in a multi-city pilot program."
+        },
+        {
+          "id": "r7",
+          "article_id": "a7",
+          "title": "Why Pollinator-Friendly Parks Are Becoming a City Planning Priority",
+          "url": "https://example-sciencehub.test/pollinator-parks",
+          "display_url": "example-sciencehub.test › ecology › pollinator-parks",
+          "source_name": "Example Science Hub",
+          "snippet": "Planners are replacing ornamental turf with native, flowering plants to support declining bee and butterfly populations in urban areas."
+        },
+        {
+          "id": "r8",
+          "article_id": "a8",
+          "title": "Community Gardens Linked to Stronger Neighborhood Ties, Survey Shows",
+          "url": "https://example-urbanjournal.test/community-gardens-survey",
+          "display_url": "example-urbanjournal.test › community › gardens-survey",
+          "source_name": "Example Urban Journal",
+          "snippet": "Residents who gardened alongside neighbors reported knowing more people on their block and feeling more willing to ask for help."
         }
       ],
       "summary": {
@@ -92,6 +119,33 @@
           "display_url": "example-audioguide.test › guides",
           "source_name": "Example Audio Guide",
           "snippet": "Passive isolation relies on physical materials to block sound, while active cancellation uses electronics to neutralize it, and most headphones combine both."
+        },
+        {
+          "id": "r9",
+          "article_id": "a9",
+          "title": "Do Noise Cancelling Headphones Affect Hearing Health?",
+          "url": "https://example-wellness.test/anc-hearing-health",
+          "display_url": "example-wellness.test › health › anc-hearing-health",
+          "source_name": "Example Wellness",
+          "snippet": "Audiologists say ANC headphones are generally safe and can even protect hearing by letting listeners use lower volumes in noisy environments."
+        },
+        {
+          "id": "r10",
+          "article_id": "a10",
+          "title": "How to Choose the Right Noise Cancelling Headphones for Travel",
+          "url": "https://example-gadgetreview.test/anc-travel-buying-guide",
+          "display_url": "example-gadgetreview.test › guides › anc-travel",
+          "source_name": "Example Gadget Review",
+          "snippet": "Battery life, fit, and low-frequency cancellation strength matter more for long flights than marketing claims about noise reduction percentages."
+        },
+        {
+          "id": "r11",
+          "article_id": "a11",
+          "title": "The History of Noise Cancellation Technology",
+          "url": "https://example-soundlab.test/history-of-anc",
+          "display_url": "example-soundlab.test › audio › history-of-anc",
+          "source_name": "Example Sound Lab",
+          "snippet": "The core idea behind active noise cancellation dates back to patents from the 1930s, decades before it became practical in consumer headphones."
         }
       ],
       "summary": {
@@ -150,6 +204,30 @@
       "body": "A review of property sales data in twelve cities found that homes within a quarter mile of a well-maintained park sold for an average of 8-12% more than comparable homes farther away, and the premium has grown over the past decade.\n\nThe analysis also found that the increased tax revenue from these higher property values, over a 20-year period, exceeded the public cost of building and maintaining the parks in nine of the twelve cities studied.\n\nThe authors caution that the effect depends heavily on park quality and upkeep; poorly maintained or unsafe parks showed no measurable property value benefit and in a few cases were associated with lower nearby home values."
     },
     {
+      "id": "a6",
+      "title": "Green Roofs Cut Summer Cooling Costs in Dense Neighborhoods",
+      "source_name": "Example Daily",
+      "author": "Priya Nair",
+      "date": "2026-05-02",
+      "body": "A pilot program tracking rooftop temperatures across four cities found that buildings with vegetated roofs ran 6-10 degrees cooler on peak summer afternoons than buildings with standard roofing.\n\nThe cooling effect translated into measurably lower air conditioning use, with the largest savings in older buildings that lacked modern insulation. City officials say the program is now being expanded to include incentives for retrofitting commercial rooftops.\n\nCritics note that green roofs cost more upfront to install and maintain than reflective coatings that offer some of the same cooling benefit at a fraction of the price, though they don't provide the added stormwater and habitat benefits."
+    },
+    {
+      "id": "a7",
+      "title": "Why Pollinator-Friendly Parks Are Becoming a City Planning Priority",
+      "source_name": "Example Science Hub",
+      "author": "Devon Marsh",
+      "date": "2026-04-18",
+      "body": "City parks departments are increasingly replacing mowed turf with native wildflower meadows, driven by sharp declines in local bee and butterfly populations documented over the past decade.\n\nThe switch also cuts maintenance costs, since native plantings need less water and far less frequent mowing than traditional lawns. Several cities report measurable increases in pollinator activity within two growing seasons of conversion.\n\nPlanners say the biggest obstacle isn't cost but public perception: unmown meadows can look unkempt to residents used to manicured lawns, so some cities have added small signage explaining the ecological purpose."
+    },
+    {
+      "id": "a8",
+      "title": "Community Gardens Linked to Stronger Neighborhood Ties, Survey Shows",
+      "source_name": "Example Urban Journal",
+      "author": "Renee Castillo",
+      "date": "2026-02-27",
+      "body": "A survey of residents across eight neighborhoods found that those who participated in a shared community garden reported knowing significantly more of their neighbors by name than non-gardening residents on the same blocks.\n\nParticipants were also more likely to say they'd feel comfortable asking a neighbor for help in an emergency, a measure researchers use as a proxy for neighborhood social cohesion.\n\nThe effect was strongest in neighborhoods where the garden had been in place for more than two years, suggesting the social benefits build gradually rather than appearing immediately after a garden opens."
+    },
+    {
       "id": "a4",
       "title": "The Physics Behind Active Noise Cancellation",
       "source_name": "Example Tech Explained",
@@ -164,6 +242,30 @@
       "author": "Taylor Brooks",
       "date": "2026-03-28",
       "body": "Passive noise isolation blocks sound the old-fashioned way: dense ear cup padding and a tight seal physically prevent outside sound waves from reaching your ear, similar to earplugs. It requires no electronics and works equally well on all frequencies, but it is most effective against higher-pitched sounds.\n\nActive noise cancellation adds microphones and a processor that generate an opposing sound wave to cancel ambient noise electronically, and it excels at low, constant frequencies that passive isolation struggles with.\n\nMost modern headphones combine both approaches: a snug physical seal handles higher frequencies while the electronics target the low rumble that padding alone can't block, which is why combining them produces a stronger effect than either method on its own."
+    },
+    {
+      "id": "a9",
+      "title": "Do Noise Cancelling Headphones Affect Hearing Health?",
+      "source_name": "Example Wellness",
+      "author": "Dr. Nadia Fischer",
+      "date": "2026-05-11",
+      "body": "Audiologists say there's no evidence that active noise cancellation itself damages hearing, and in practice it can help protect hearing by letting listeners enjoy audio at lower volumes in loud environments like airplanes or subways.\n\nThe bigger risk, specialists note, comes from how people use the feature: some listeners compensate for residual noise by turning music up further rather than relying on the cancellation, which can erase the benefit entirely.\n\nExperts recommend treating ANC as a tool for comfort and volume reduction rather than a reason to listen louder, and suggest sticking to the 60/60 rule: no more than 60% volume for no more than 60 minutes at a stretch."
+    },
+    {
+      "id": "a10",
+      "title": "How to Choose the Right Noise Cancelling Headphones for Travel",
+      "source_name": "Example Gadget Review",
+      "author": "Marcus Webb",
+      "date": "2026-03-02",
+      "body": "For long flights, reviewers say battery life and low-frequency cancellation strength matter far more than the marketing percentages brands advertise, since most of a cabin's noise sits in the low, steady frequency range ANC handles best.\n\nFit is the other major factor: over-ear designs with memory-foam cushions tend to both cancel more noise passively and stay comfortable over a multi-hour flight compared to lighter on-ear designs.\n\nThe guide also recommends testing return policies before a long trip, since ear shape varies enough that a model reviewers loved may not seal properly for everyone, which significantly reduces both comfort and cancellation performance."
+    },
+    {
+      "id": "a11",
+      "title": "The History of Noise Cancellation Technology",
+      "source_name": "Example Sound Lab",
+      "author": "Elena Kowalski",
+      "date": "2026-01-09",
+      "body": "The core concept behind active noise cancellation, using a microphone and an inverted sound wave to cancel ambient noise, was first patented in the 1930s, long before the electronics needed to make it practical existed.\n\nThe technology remained mostly confined to industrial and aviation headsets for decades, where it helped protect pilots and workers from extremely loud, constant machinery noise.\n\nConsumer noise cancelling headphones didn't become commercially viable until the late 1980s and didn't reach mass popularity until digital signal processing became cheap and small enough to fit inside an ordinary pair of headphones in the 2000s."
     }
   ]
 }
